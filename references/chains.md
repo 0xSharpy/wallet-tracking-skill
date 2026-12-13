@@ -1,0 +1,83 @@
+# Chains: where the data is, and the traps
+
+`scripts/lib/evm.mjs` wraps the EVM side (retrying rpc, batch, chunked getLogs, block-at-time,
+receipts). All public endpoints below are keyless and were working in Dec 2026.
+
+## Solana
+
+- **RPC:** `api.mainnet-beta.solana.com` (full history, slow), `solana-rpc.publicnode.com`
+  (~1 day of history, fast), Tatum gateway `solana-mainnet.gateway.tatum.io` (~3 s/tx), the
+  pump.fun Helius-backed RPC for bulk `getTransaction` (jsonParsed, batches of 50). drpc,
+  ankr, helius public: unusable. Browser pages cannot call Solana RPC (CORS); run in node.
+- Pass `maxSupportedTransactionVersion: 1` or `getTransaction` errors.
+- `getSignaturesForAddress` on the token account (ATA) or the mint is far smaller than on a
+  busy wallet. A transfer into an existing ATA does not list the owner: decode from the
+  SENDER's signatures.
+- Holdings: `getTokenAccountsByOwner`; prices: `lite-api.jup.ag/price/v3?ids=`.
+- **Solscan** labels CEX deposit addresses and solvers. `r.jina.ai/https://solscan.io/account/<a>`
+  works from curl; its own api-v2 is obfuscated, so scrape `[role=row]` with `?page_size=100`.
+  USDC token page with `?value=<lo>&value=<hi>` finds a transfer by size.
+- Traps: amounts like 1.2345679 / 0.790123 are amount ÷ 0.81, a tool default shared by many
+  snipers (not a fingerprint). `haqq6q…` is on every pump.fun launch. Axiom's `FLASHX8D…`
+  moves bags to the account's other wallets seconds after a buy. Lookalike addresses (same
+  first/last 4) sending dust are poisoning. Burner fleets are funded by same-size exchange
+  withdrawals and swept back; stake-account init+withdraw is used to hide sweeps.
+- Slots ran ~0.23 s in late 2026: fit the rate from two known trades, don't assume.
+
+## BNB Chain
+
+- Logs: a NodeReal endpoint (free key; set `BSC_RPC`), `eth_getLogs` ≤50,000 blocks, `nr_getAssetTransfers` for funding traces. One request at a
+  time, ~0.5 s apart, 15-60 s backoff. BscScan/publicnode history are walled.
+- **Funder clustering is nearly worthless on BSC**: most shared funders are Binance hot
+  wallets. Check `brianleect/etherscan-labels` `data/bscscan/combined/combinedAllLabels.json`
+  and the fan-out test (a rail touches hundreds of distinct counterparties) before claiming one.
+- Flap.sh tokens all end `7777` (CREATE2), so a matching suffix proves nothing. Real dev =
+  tx `from`, not the launchpad contract.
+
+## Robinhood Chain (4663)
+
+- RPC `rpc.mainnet.chain.robinhood.com`, `eth_getLogs` ≤100,000 blocks. Explorer Blockscout
+  is Cloudflare-walled to curl. Pons tokens often end `…1e18`.
+- Uniswap V4: PoolManager `0x8366a39cc670b4001a1121b8f6a443a643e40951` (also the most common
+  "maker" on GMGN, it is on every launch: drop it), PositionManager
+  `0x58daec3116aae6d93017baaea7749052e8a04fa7`. V3 NPM `0x73991a25c818bf1f1128deaab1492d45638de0d3`.
+- Routers: Axiom `0x9689992f…`; GMGN `0x09a78d77…`, `0x65050a9b…`; BasedBot (naos)
+  `0x92475293e578c7d88651d160d2b0e45e04e4528b`; Zenith LP helpers V4 `0x56044b4f…4b7c`,
+  V3 `0x221fa335…c3c6` (owner `0xb660aced…6fec`).
+- Quotes include ANT (tokenized Anthropic), USDG, ETH/WETH. Price off the densest pool.
+- One Axiom account = one EVM address here, on BSC and on Hyperliquid.
+
+## Elysium (99901, Kinetiq L2)
+
+- RPC `rpc.elysium.kinetiq.xyz` (Conduit; per-call rate limits; CORS-blocked from pages).
+  Every log carries `blockTimestamp`. Block time is not constant (0.09-0.18 s): oversize
+  ranges and filter on timestamp. Match the "too many logs" message explicitly; back off in
+  seconds on everything else (blind recursive splitting hung a job for 40 minutes).
+- V4 PoolManager `0xe2e105d3…23f1`. Launchpads montra and ascend; quotes are native HYPE or
+  WHYPE on either side, sometimes KNTQ, MONTRA, USDC or tokenized equities.
+- Native P&L comes from `eth_getBalance` at block-1 vs block plus gas, never from
+  `Swap.amount0`. V4 Swap amounts are the CALLER's delta (amount1 > 0 = bought currency1).
+- The maker is not `tx.from`: resolve the owner inside the receipt (addresses that both
+  receive and send the token are plumbing).
+- Sells hidden behind a one-hop proxy: `XFER a→b` and `SELL b→pool` in one block.
+- Bundles handed off through the pool (one net sender and one net receiver EOA in a tx) are
+  links, not trades. Holder farms show up only in the tx envelope test (see bundles.md).
+- GeckoTerminal covers it (`api.geckoterminal.com/api/v2/networks/elysium/...`).
+
+## Base / Ethereum
+
+- Archive: `eth.drpc.org`, `gateway.tenderly.co/public/mainnet`, `eth-pokt.nodies.app`
+  (publicnode 403s on old blocks). Base: public RPC, block time changed over 2026, bisect.
+- Small-nonce wallet with no indexer: bisect `eth_getTransactionCount(addr, block)`.
+- App buys (FOMO, pump.fun app) go through relayers: the tape maker is the relayer; take
+  the token Transfer recipient from the receipt. Disperse `0x9c5a7290…` (`c73a2d60`): the real
+  recipient is the second Transfer log.
+
+## Hyperliquid
+
+- Leaderboard `stats-data.hyperliquid.xyz/Mainnet/leaderboard`; `userFillsByTime` one call at
+  a time ~1.1 s apart. (entry − close) × size = closedPnl. Axiom fills carry `builderFee`,
+  referral code `AXIOM`. Margin = PnL ÷ ROE.
+- Deposits arrive via Relay solver `0xf70da978…dbef`; on Solana the user pays Relay's vault
+  `7uTT8Xi5…Xi8pZ` and HL credits 1 second later. Withdrawals: user sends to
+  `0x66cf0aac…2224`, Relay's Solana solver `F7p3dFrj…` pays 1 s later at 0.540% fee.

@@ -1,6 +1,6 @@
 ---
 name: wallet-tracking
-description: Find, prove and map the wallets behind a trader, caller, PnL card or launch, on Solana, BNB, Robinhood Chain, Elysium, Base/Ethereum or Hyperliquid. Use whenever the user asks "find this guy's wallet", sends a PnL card, Rick/GMGN/Axiom/FOMO/Cove/BasedBot/Zenith card or calendar screenshot, a Discord/Telegram caller, an X handle, a CA to check for bundles, a "who deployed this", "is this a bundle", "find his sides", "who is in before him", or "is this wallet worth copying". Uses GMGN from a browser tab (its search, app-account names, trade tape, traders, funders, activity), the chains' public RPCs, and free tools (fxtwitter, Solscan, Dexscreener, GeckoTerminal, pump.fun profiles). Every card and every wallet is tested as a possible bundle of several wallets. Ends with a written case file: the wallets, how sure, the proof, what was tested and what is not settled.
+description: Find, prove and map the wallets behind a trader, caller, PnL card or launch, on Solana, BNB, Robinhood Chain, Elysium, Base/Ethereum or Hyperliquid. Use whenever the user asks "find this guy's wallet", sends a PnL card, Rick/GMGN/Axiom/FOMO/Cove/BasedBot/Zenith card or calendar screenshot, a Discord/Telegram caller, an X handle, a CA to check for bundles, a "who deployed this", "is this a bundle", "find his sides", "who is in before him", "is this wallet worth copying", a GMGN leaderboard link, or "who should I track". Uses GMGN from a browser tab (its search, app-account names, trade tape, traders, funders, activity), the chains' public RPCs, and free tools (fxtwitter, Solscan, Dexscreener, GeckoTerminal, pump.fun profiles). Every card and every wallet is tested as a possible bundle of several wallets. Ends with a written case file: the wallets, how sure, the proof, what was tested and what is not settled.
 argument-hint: "<card image | @handle | discord user | CA | wallet> [chain]"
 ---
 
@@ -22,6 +22,7 @@ group chats to read and how, private RPC keys, and past cases.
 | `references/chains.md` | Always, the section for the chain |
 | `references/cards.md` | A screenshot of a card, calendar or chart |
 | `references/bundles.md` | Always. Bundle, crew, farm and sides tests |
+| `references/vetting.md` | A leaderboard, a tracker list, "who should I track", "is this worth copying" |
 | `references/sources.md` | Identity outside GMGN: X, Discord, Telegram, pump.fun, CEX labels |
 | `references/deliverable.md` | Writing the case file and the closing message |
 

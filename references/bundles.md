@@ -53,6 +53,35 @@ the main and the set had made 197, from 15 wallets.
 If it is positive, say it in the answer: a side's buy in a coin's first seconds may be a buy
 of its owner's own coin, so check the creator before copying.
 
+On EVM launchpads the same test is one receipt: if the token is minted inside the wallet's own
+first-buy transaction, the wallet launched it, and its amount over the minted supply is the share it
+took. Sample the last 12 coins or more; six miss an occasional launcher.
+
+## Hidden exit wallets
+
+The public wallet sends part of a bag to a wallet nobody follows, and that one sells.
+
+- Signal: tokens out to a wallet that sells them, with ETH or dollars coming back. $0 sends to
+  lookalike addresses are poisoning, not this.
+- Who sells first: compare the **dollar-weighted average exit** of each side, coin by coin. The
+  first sell misleads, because someone who scales out in pieces is early or late by accident. One
+  trader looked hours early by first sell and had no clear order by average.
+- Say how much it matters: coins affected out of all coins, dollars sold in hiding against in
+  public, and the price each side got. A hidden wallet that sells last is harmless.
+- Someone who uses one still may be worth following. Then put an alert on the exit wallet too.
+
+## One query for a whole set (Blockscout)
+
+`/api/v2/advanced-filters?address_relation=and&transaction_types=COIN_TRANSFER,ERC-20&from_address_hashes_to_include=<all>&to_address_hashes_to_include=<all>`
+returns every transfer inside the set, native and token, newest 50 first. Give it a timeout and
+retry. An empty answer is not proof of no link: older rows are cut off.
+
+## Same block, or the block after
+
+On a fast chain (Robinhood makes about 9.35 blocks a second) the gap says who it is. The same block
+again and again is one hand, or several customers of one bot service: check the router and the fee
+wallet before calling it one person. The next block (0.1 s) is an outside copy bot.
+
 ## Who is in before him (the bundles he trades behind)
 
 - For each of his tokens, the tape before his entry (GMGN: pass his buy id as `cursor`; EVM:
@@ -79,6 +108,8 @@ of its owner's own coin, so check the creator before copying.
   (accounts closed in one second, swept to one fresh wallet whose senders are the operation).
 
 ## Is it worth copying (only if asked)
+
+For spot traders, and for a whole leaderboard or tracker list, follow `vetting.md`.
 
 **LP wallets (Meteora DLMM):**
 - Pull every closed position with `dlmm.datapi.meteora.ag/positions/<pool>/pnl?user=<w>&status=closed`.

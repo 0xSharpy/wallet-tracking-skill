@@ -65,6 +65,17 @@ node, but every endpoint answers a `fetch` from a gmgn.ai tab.
 | `POST /pf/api/v1/wallets/sol/daily_profits` `{wallet_addresses,start_at,end_at}` | Daily PnL, no login. Several addresses are SUMMED (good for bundle tests, bad for single tests). ~6-week ranges. |
 | `wallet_holdings` | 403 / empty on several chains. Rebuild holdings from activity or RPC. |
 
+## Leaderboards and the user's own list
+
+| Route | Notes |
+|---|---|
+| `/api/v1/rank/<c>/wallets/7d?tag=smart_degen&tag=pump_smart&orderby=<o>&direction=desc&limit=200` | The board, logged out. Rows in `rank`: `wallet_address`, `twitter_username`, `tags`, `follow_count`, `remark_count`, PnL and win rates. `orderby`: `pnl_1d`, `pnl_7d`, `realized_profit_7d`, `realized_profit_30d`. Never more than 100 rows, so join several sorts (12 sorts of the smart tab gave all 127 wallets on it). Other tags: `renowned` (KOL), `launchpad_smart`. An unknown tag is ignored and quietly returns the unfiltered board. |
+| `POST /api/v1/mutil_window_token_info` `{chain, addresses: [up to 10]}` | Price, liquidity, `creation_timestamp` and dev for many coins at once (the typo is theirs). |
+
+A browser that was once signed in still holds the follow list after signing out: IndexedDB `gmgn`, store
+`app_state`, keys `following_wallet_v2_sol` and `following_wallet_v2_evm`, with the user's renames. It is as
+old as their last visit, so give its date.
+
 ## Fields not to trust
 
 - `winrate`, `token_num`, 7d stats: zero on Elysium and Robinhood. Compute from the tape.

@@ -24,6 +24,7 @@ free public API.
 | `references/chains.md` | RPCs, contracts and traps per chain |
 | `references/cards.md` | What each terminal's card means and how it was solved |
 | `references/bundles.md` | Linkage tests, set solving, crews, farms, sides |
+| `references/vetting.md` | Scoring a leaderboard or a tracker list: the copy test, follower farming, hidden exits |
 | `references/sources.md` | fxtwitter, pump.fun, Dexscreener, GeckoTerminal, Solscan, Meteora, group chats |
 | `references/deliverable.md` | The case file and the closing message |
 | `scripts/gmgn.js` | Paste into a gmgn.ai tab: `window.G` (search, who, tape, traders, activity, candles, jobs) |

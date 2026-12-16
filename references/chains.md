@@ -46,6 +46,19 @@ receipts). All public endpoints below are keyless and were working in Dec 2026.
   `0x92475293e578c7d88651d160d2b0e45e04e4528b`; Zenith LP helpers V4 `0x56044b4f…4b7c`,
   V3 `0x221fa335…c3c6` (owner `0xb660aced…6fec`).
 - Quotes include ANT (tokenized Anthropic), USDG, ETH/WETH. Price off the densest pool.
+- FOMO app trades do not look like swaps: USDG `0x5fc5360d0400a0fd4f2af552add042d716f1d168` goes to the
+  Relay depository `0x4cd00e387622c35bddb9b4c962c136462338bc31` and the tokens arrive from the Relay
+  router `0x0729e2a4716d9f7dd17858d5d504426d228697f7`. Pair the two legs yourself. GMGN overstates these
+  wallets (one showed $14.1K where the closed trades add up to $8.2K).
+- Bot services whose customers land in the same block: router `0x81680557ae450a86b4d8e2414ae7065c1b547467`
+  (fee wallet `0x71d4fa616f7e4171265cddd6ab7ca128ecda1c3e`) and router
+  `0xf2c69db0311b3ded8ec7f39e80f555a200cc2839` (fee wallet `0xbabc0473313c7fe5be0a5bc647341a18f03504d0`).
+  Sharing one is not a link.
+- `0xf70da97812cb96acdf810712aa562db8dfa3dbef` is the Relay bridge. It turns up in tracker lists as a trader.
+- Launches: the token is minted in the launcher's first-buy transaction. `collectFees` calls on the Pons
+  locker `0x736d76699c26d0d966744cae304c000d471f7f35` count a wallet's launches.
+- Prices in bulk: Dexscreener `/tokens/v1/robinhood/<up to 30 addresses>`, then GMGN's token info (`gmgn.md`)
+  for the coins it misses. About half of those still had a live market.
 - An Axiom account can hold several EVM wallets here (one case had at least seven, trading in
   the same second). Each is the same address on BSC, and one of them is the Hyperliquid account.
 

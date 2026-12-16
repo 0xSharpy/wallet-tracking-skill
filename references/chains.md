@@ -46,7 +46,8 @@ receipts). All public endpoints below are keyless and were working in Dec 2026.
   `0x92475293e578c7d88651d160d2b0e45e04e4528b`; Zenith LP helpers V4 `0x56044b4f…4b7c`,
   V3 `0x221fa335…c3c6` (owner `0xb660aced…6fec`).
 - Quotes include ANT (tokenized Anthropic), USDG, ETH/WETH. Price off the densest pool.
-- One Axiom account = one EVM address here, on BSC and on Hyperliquid.
+- An Axiom account can hold several EVM wallets here (one case had at least seven, trading in
+  the same second). Each is the same address on BSC, and one of them is the Hyperliquid account.
 
 ## Elysium (99901, Kinetiq L2)
 

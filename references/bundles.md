@@ -31,6 +31,28 @@ one-shot addresses that forward everything within minutes (exchange deposits).
 4. Report: linked fits (candidates), unlinked fits (count only: arithmetic noise), closest
    linked miss with its gap.
 
+## Does he launch the coins himself (the launch test)
+
+Side wallets that trade in lockstep are often there to buy their owner's own launches. Run
+this on EVERY wallet of the set, not only the main: in one case GMGN showed 4 created coins on
+the main and the set had made 197, from 15 wallets.
+
+1. Quick pass: `creator_created_count` in GMGN `wallet_stat`, then
+   `/api/v1/dev_created_tokens/sol/<wallet>` for the list.
+2. From the chain: in each wallet's transactions, a second signer ending in `pump` is a mint
+   being created by that wallet. Confirm with `Instruction: Create` in the logs and the wallet
+   as fee payer. Launchpads without the `pump` suffix are missed, so say so.
+3. For each mint, list which wallets of the set bought it, how many slots after the create, and
+   which buys were one transaction signed by two or three of them (that is co-signing: proof).
+4. Read the tape from the create to about 150 s: what the set bought and sold, what outsiders
+   bought, and any outside wallet in the launch slot (a side not found yet). Check the last
+   timestamp returned: a page cap cuts the busiest launches short.
+5. Count only the launches paid in SOL when adding up SOL; some are bought with another coin.
+   Creator fees are separate.
+
+If it is positive, say it in the answer: a side's buy in a coin's first seconds may be a buy
+of its owner's own coin, so check the creator before copying.
+
 ## Who is in before him (the bundles he trades behind)
 
 - For each of his tokens, the tape before his entry (GMGN: pass his buy id as `cursor`; EVM:

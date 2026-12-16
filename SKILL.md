@@ -64,8 +64,10 @@ group chats to read and how, private RPC keys, and past cases.
 - `wallet_common_stat/<chain>/<w>` → `profile.platforms[]` (app, display name, handle,
   linked X) and `fund_from_address`. A login wallet often FUNDED the trading wallet.
 - pump.fun profile page, fxtwitter bio/links, Discord profile links (fomo.family, etc.).
-- One FOMO account = one wallet per chain with the same `platform_handle`. One Axiom
-  account = one EVM address on every EVM chain plus Hyperliquid.
+- One FOMO account = one wallet per chain with the same `platform_handle`. An Axiom
+  account can hold SEVERAL EVM wallets. Each is one address across the EVM chains, and one of
+  them is its Hyperliquid account. Finding one is not finding them all: run the lockstep and
+  funding tests from it.
 
 ### 2. Rebuild the tape
 - GMGN `token_trades` (50 rows a page, follow `next`, CA lower-case) from launch to the
@@ -84,6 +86,8 @@ group chats to read and how, private RPC keys, and past cases.
 ### 4. Map the person (the standing ask)
 - **Sides:** money pass (first funder, transfers out, co-signers, sweeps, CEX deposit
   address as a cluster key), same-slot in-and-out wallets, GMGN name search on every chain.
+- **Coins he launches:** run the launch test (`references/bundles.md`) on every side wallet,
+  early. The created count on the main alone hides it, because the launches sit on the sides.
 - **Bundles he trades behind:** for his tokens, who was in before him, clustered on exact
   shared (token, block/slot) pairs; drop contracts and chain-wide bots; score each bundle
   by what HE made following it, not by the bundle's own book. Name the best one.

@@ -37,7 +37,8 @@ receipts). All public endpoints below are keyless and were working in Dec 2026.
 ## Robinhood Chain (4663)
 
 - RPC `rpc.mainnet.chain.robinhood.com`, `eth_getLogs` ≤100,000 blocks. Explorer Blockscout
-  is Cloudflare-walled to curl. Pons tokens often end `…1e18`.
+  403s curl but opens in the built-in browser pane: call its own `/api/v2/addresses/<w>/…` from that
+  tab, ~1.3 s apart (150 requests per 3 minutes). Its times are UTC. Pons tokens often end `…1e18`.
 - Uniswap V4: PoolManager `0x8366a39cc670b4001a1121b8f6a443a643e40951` (also the most common
   "maker" on GMGN, it is on every launch: drop it), PositionManager
   `0x58daec3116aae6d93017baaea7749052e8a04fa7`. V3 NPM `0x73991a25c818bf1f1128deaab1492d45638de0d3`.
@@ -72,6 +73,28 @@ receipts). All public endpoints below are keyless and were working in Dec 2026.
 - App buys (FOMO, pump.fun app) go through relayers: the tape maker is the relayer; take
   the token Transfer recipient from the receipt. Disperse `0x9c5a7290…` (`c73a2d60`): the real
   recipient is the second Transfer log.
+
+## Relay bridge: follow money across chains by order id
+
+Most app bridging (GMGN, Axiom, pump.fun) runs on Relay. A deposit and its payout carry the same
+32-byte order id, so a match is proof, not timing:
+
+| Side | Where the id is |
+|---|---|
+| EVM deposit to `0x4cd00e387622c35bddb9b4c962c136462338bc31` | last 64 hex of the calldata |
+| Solana deposit, program `99vQwtBwYtrqqD9YSXbdum3KBdxPAVxYTaQ3cfnJSrN2` | last 32 bytes of the instruction data |
+| EVM payout from solver `0xf70da97812cb96acdf810712aa562db8dfa3dbef` or router `0x0729e2a4716d9f7dd17858d5d504426d228697f7` | in the calldata |
+| Solana payout from `F7p3dFrjRTbtRp8FRF6qHLomXbKRBzpvBLjtQcfcgmNe` | in the memo |
+
+- **Into Solana is nearly free.** `getSignaturesForAddress` returns the `memo`, so every payout into a
+  wallet comes from its signature list alone. Read the USDC token account as well: USDC payouts do
+  not show under the owner.
+- **Into an EVM chain:** bisect to the deposit's second, read the next 10–20 seconds of full blocks
+  (72 on Ethereum) and search the calldata for the id. Skip the deposit itself (`to` = depository).
+- **Out of Solana is slow:** each transaction has to be opened to see the deposit.
+- `F7p3…` and `0xf70d…` are the bridge, not an exchange. Two wallets funded by them share nothing.
+- A payout to a different wallet than the depositor is a link between the two.
+- Relay's own API lists requests by user, but `/requests/v3` needs an API key.
 
 ## Hyperliquid
 

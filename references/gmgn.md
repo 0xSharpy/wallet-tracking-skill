@@ -78,6 +78,14 @@ old as their last visit, so give its date. Renames also sit on their own in `mar
 includes wallets the user never followed. A follow whose `chain` is `evm` covers every EVM chain (131 of 134 in one list),
 so before telling anyone to remove a wallet, check whether it still trades on the others.
 
+## Names that prove little
+
+- A GMGN login wallet bound to someone's X can have no trades at all. It proves the name and nothing else, so follow
+  its funder and keep looking for the wallet that trades.
+- A wallet with thousands of renames is famous. Finding one in front of a call is weak, because it is in front of
+  many. Look up its ENS name and public profile before linking it to anyone.
+- Count everyone who bought before the call, not just the wallet you like. One "match" turned out to be one of 868.
+
 ## Fields not to trust
 
 - `winrate`, `token_num`, 7d stats: zero on Elysium and Robinhood. Compute from the tape.

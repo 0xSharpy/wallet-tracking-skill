@@ -15,6 +15,13 @@ A card carries several independent equations. Satisfy them together:
 - A card with no realized row = one open position: candidates must have a single clean entry,
   not five round trips.
 - A constant round clip (exactly 3.0000 HYPE every time) is a bot preset and a fingerprint.
+- The gap is fees, and it has a direction. On one wallet's Axiom cards "bought" was about 0.9% above the chain and
+  position or sold about 1% below it, with one small buy 2.1% above. A gap with the wrong sign means the wrong wallet.
+- Several cards from one person beat one card. Two ordinary cards with 16 and 12 candidates left a single
+  wallet in both, and two more confirmed it.
+- A "2 wallets, max" card has a free start date. If you have to pick the date to make the second wallet fit, it agrees
+  with the answer and does not prove it.
+- A break-even or size someone claims in chat can be off by 2 to 4 times. Use it to rank candidates, not to reject them.
 - Throwaway numbers in the chat ("900" posted with the call, sell printed at 902K) are free
   corroboration when they fall out unfitted.
 - Pin the card's time: closes after the post cannot be on it.

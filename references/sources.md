@@ -6,7 +6,7 @@
 | `api.fxtwitter.com/2/profile/<h>/statuses` | Posts with exact `created_at`, media URLs | Pins the post second |
 | `api.fxtwitter.com/2/profile/<h>/following` / `followers` | Follow lists, ~50/page, `?cursor=` | Keyless |
 | `opencli twitter tweets <u> --limit 400 -f json` | Long timelines | Read-only |
-| `pump.fun/profile/<username>` | `canonical_svm_wallet`, `canonical_evm_wallet`, `x_username` in server HTML | Open in Chrome, regex the source |
+| `pump.fun/profile/<username>` (try the Discord username too) | `canonical_svm_wallet`, `canonical_evm_wallet`, `x_username` in server HTML | Open in Chrome, regex the source |
 | Dexscreener `api.dexscreener.com/latest/dex/search?q=` and `/pairs/<chain>/<pair>` | Every pool for a ticker, quote tokens, pool ids, created time | Chain id `robinhood`, `solana`, `bsc` |
 | GeckoTerminal `api.geckoterminal.com/api/v2/networks/<net>/...` | Pools, trades, OHLC | Covers Elysium |
 | Solscan (`r.jina.ai/https://solscan.io/...` or the UI) | Labels: CEX deposits, solvers, Jito | api-v2 obfuscated |
@@ -32,6 +32,13 @@ Read only, through the user's own running apps (their Discord, their browser's T
   channels are at `t.me/s/<name>`. Opening a chat marks it read.
 - Move data between tabs with `window.open` and `postMessage`, not through tool output.
 - The safety rules in SKILL.md apply to all of it.
+
+- **Nicknames are copied.** One moderator had nine lookalike accounts in the search list. Match the
+  username to the X handle before reading anyone's posts.
+- **Paid groups have a payments wallet.** If a suspect wallet sends a round monthly amount to an address that
+  gets the same amount from hundreds of others, that address may be the group's dues. A payment from your
+  candidate is a second check on membership. It does not say which member. Do not turn the payer list into a
+  list of names.
 
 ## What does not work (Dec 2026)
 

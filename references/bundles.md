@@ -15,6 +15,7 @@ may be several wallets summed, a "trader" may be a crew, a launch may be a farm.
 | Emptied in the same block (Solana) | One owner, once a second link agrees | Read the whole block of a known sweep for unknown wallets paying a known one. Steps below |
 | Same slot IN and OUT | One operator's multi-wallet | Ahead of the subject only inside his own slot AND sells in his sell slots (19/19). A copier can't precede its leader. |
 | Same-second lockstep | Multi-buy (Axiom/GMGN) | Share of last 200 trades with same token, side and second (110/200 = his second wallet). Always 30-80 s behind = a copier. |
+| Consecutive positions in one slot (Solana) | One multi-wallet order | Decode the trade `id` to slot + position. The same wallets sitting at n, n+1, n+2 in many coins, with fixed sizes, is one order. Once is luck |
 | Same tx envelope | One private executor | Group swaps by `(tx.to, maxPriorityFeePerGas, gas)`; a private executor with fixed gas links a holder farm no funder shows |
 | Shared first funder | Weak, support only | Kill CEX hot wallets and rails first (labels + fan-out: hundreds of distinct counterparties = rail) |
 | CEX deposit address | One exchange account | Solscan tags `Deposit Address`; other people paying him land there too: separate with lockstep |
@@ -104,6 +105,11 @@ the main and the set had made 197, from 15 wallets.
    timestamp returned: a page cap cuts the busiest launches short.
 5. Count only the launches paid in SOL when adding up SOL; some are bought with another coin.
    Creator fees are separate.
+
+6. **Look one wallet out.** A trader with few launches of their own may buy a launcher's coins seconds after
+   each create. Join the trader's first buys to the creator of each coin: 11 launches by one creator
+   bought 1 to 14 seconds after the create found a wallet with 1,253. Then look for money and a shared
+   bank. That proves they are run together, not that they are one person.
 
 If it is positive, say it in the answer: a side's buy in a coin's first seconds may be a buy
 of its owner's own coin, so check the creator before copying.

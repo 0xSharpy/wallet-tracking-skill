@@ -23,6 +23,10 @@ receipts). All public endpoints below are keyless and were working in Dec 2026.
   first/last 4) sending dust are poisoning. Burner fleets are funded by same-size exchange
   withdrawals and swept back; stake-account init+withdraw is used to hide sweeps.
 - Slots ran ~0.23 s in late 2026: fit the rate from two known trades, don't assume.
+- **Signature list buried in failed transactions.** Bots can push 40,000 failed calls through a known wallet in 20 minutes,
+  so paging never reaches its real history. Read its USDC token account instead: it has its own, clean list.
+- **Follow the first money into a new wallet.** People open a new main from an old one. The first USDC or SOL in, then
+  who funded that wallet, gave seven older wallets in one case.
 
 ## BNB Chain
 

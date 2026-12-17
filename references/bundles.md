@@ -10,6 +10,8 @@ may be several wallets summed, a "trader" may be a crew, a launch may be a farm.
 | Same app account | One owner | `profile.platforms` display name / handle equal; Axiom, FOMO, pump.fun, GMGN |
 | Co-signing | One keyholder | Wallet A signs B's txs; multi-signer buy txs at launch |
 | Money between them | One owner or payer | Transfers, sweeps to one wallet, retired wallet's last transfer names the next |
+| Rent-claim roster (Solana, Axiom) | One Axiom account, once a second link agrees | Axiom claims rent wallet by wallet through an account: read every block of that run. Steps below |
+| Emptied in the same block (Solana) | One owner, once a second link agrees | Read the whole block of a known sweep for unknown wallets paying a known one. Steps below |
 | Same slot IN and OUT | One operator's multi-wallet | Ahead of the subject only inside his own slot AND sells in his sell slots (19/19). A copier can't precede its leader. |
 | Same-second lockstep | Multi-buy (Axiom/GMGN) | Share of last 200 trades with same token, side and second (110/200 = his second wallet). Always 30-80 s behind = a copier. |
 | Same tx envelope | One private executor | Group swaps by `(tx.to, maxPriorityFeePerGas, gas)`; a private executor with fixed gas links a holder farm no funder shows |
@@ -20,6 +22,38 @@ may be several wallets summed, a "trader" may be a crew, a launch may be a farm.
 **Not links:** same funder that is a CEX or rail, `…7777` Flap suffix, ÷0.81 buy sizes, same
 router (public), same launchpad, one-off co-occurrence, Jupiter route legs, wrapped-SOL ATAs,
 one-shot addresses that forward everything within minutes (exchange deposits).
+
+## Find the wallets you don't have yet (Solana)
+
+Same-slot matching only finds wallets that bought the coins you sampled. These two read whole
+blocks, so they also name wallets you never looked for. Run both before saying a set is complete.
+Use `getBlock` with `jsonParsed` and full transactions, one call at a time.
+
+**Rent-claim roster (Axiom accounts).** "Claim rent" closes empty token accounts for one wallet after
+another, seconds apart, and every claim is co-signed by Axiom's
+`AxiomRYAid8ZDhS1bJUAzEaNSr69aTWB9ATfdDLfUbnc`.
+
+1. Find a claim by a known wallet: a transaction with that co-signer. Start from a quiet side,
+   because a famous main's signature list can be buried in spam.
+2. Call `getBlocks` over the window first, so a skipped slot is not mistaken for a failed read. Then
+   read every block both ways until the known wallets stop appearing (one account took 22 s, 119 blocks).
+3. List the other signers on every transaction Axiom co-signed. Those are the candidates.
+4. The co-signer serves every Axiom customer, so a stranger can sit in the run. Check each unknown
+   wallet's first funder, trade size and trading hours, and ask for one more link before adding it.
+
+It misses wallets opened after the claim, wallets with nothing to claim and other Axiom accounts.
+
+**Sweep block.** Wallets that are emptied together often land in one block.
+
+1. Take a transfer that emptied a known wallet and read its block, plus the one on each side.
+2. Keep the plain SOL transfers of 0.02 or more into any known wallet. An unknown sender is a candidate.
+3. Confirm it with a second link, usually same-slot trades with the set. An exchange or a bot service
+   can pay into the same wallet.
+4. Run it again on each wallet it finds, until nothing new appears. In one case a single block named
+   eight unknown wallets.
+
+Most of what a sweep finds is retired. For wallets still in use, read the payments out of the live
+sides as well.
 
 ## Card as a set (`scripts/card-sets.mjs`)
 

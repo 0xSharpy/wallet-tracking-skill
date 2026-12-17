@@ -45,6 +45,11 @@ receipts). All public endpoints below are keyless and were working in Dec 2026.
 - Routers: Axiom `0x9689992f…`; GMGN `0x09a78d77…`, `0x65050a9b…`; BasedBot (naos)
   `0x92475293e578c7d88651d160d2b0e45e04e4528b`; Zenith LP helpers V4 `0x56044b4f…4b7c`,
   V3 `0x221fa335…c3c6` (owner `0xb660aced…6fec`).
+- BasedBot fee event: topic 0 `0x2ed5a8749a7e3a68a074750cc77850912a0708dc62ab7ea42b0c3e5beb36f017`, the user in topic 1.
+  Data words: 0 amount in, 1 amount out, 2 total fee, then address and amount pairs: 3-4 the treasury, 5-6 the
+  referrer, 7-8 the account's own fee-back address. About 36 router contracts have emitted it since July, so filter on the
+  topic and not on an address. What to do with it: `bundles.md`.
+- `eth_getLogs` without an address is capped at 30,000 blocks. Up to about 1,000 wallets fit in one topic filter.
 - Quotes include ANT (tokenized Anthropic), USDG, ETH/WETH. Price off the densest pool.
 - FOMO app trades do not look like swaps: USDG `0x5fc5360d0400a0fd4f2af552add042d716f1d168` goes to the
   Relay depository `0x4cd00e387622c35bddb9b4c962c136462338bc31` and the tokens arrive from the Relay

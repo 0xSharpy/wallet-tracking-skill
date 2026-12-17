@@ -11,6 +11,7 @@ may be several wallets summed, a "trader" may be a crew, a launch may be a farm.
 | Co-signing | One keyholder | Wallet A signs B's txs; multi-signer buy txs at launch |
 | Money between them | One owner or payer | Transfers, sweeps to one wallet, retired wallet's last transfer names the next |
 | Rent-claim roster (Solana, Axiom) | One Axiom account, once a second link agrees | Axiom claims rent wallet by wallet through an account: read every block of that run. Steps below |
+| Same fee-back address (BasedBot, Robinhood) | One account, after a purity test | The bot pays part of every fee to one address per account. Steps below |
 | Emptied in the same block (Solana) | One owner, once a second link agrees | Read the whole block of a known sweep for unknown wallets paying a known one. Steps below |
 | Same slot IN and OUT | One operator's multi-wallet | Ahead of the subject only inside his own slot AND sells in his sell slots (19/19). A copier can't precede its leader. |
 | Same-second lockstep | Multi-buy (Axiom/GMGN) | Share of last 200 trades with same token, side and second (110/200 = his second wallet). Always 30-80 s behind = a copier. |
@@ -54,6 +55,26 @@ It misses wallets opened after the claim, wallets with nothing to claim and othe
 
 Most of what a sweep finds is retired. For wallets still in use, read the payments out of the live
 sides as well.
+
+## Find the wallets you don't have yet (BasedBot, Robinhood Chain)
+
+BasedBot pays part of every fee back to one address per account, and all wallets of the account name the
+same address in the fee event (format in `chains.md`). 8,123 of 8,196 wallets always named the same one.
+
+1. Read every fee event of the wallets you know, as far back as it goes, and note the fee-back address.
+2. Turn it round: list every wallet whose events name that address.
+3. **Purity test.** A wallet belongs only if nearly all its events name that address. Ignore events where the
+   field is the zero address. Copy bots fail this: one had 4 of 28 events on the account and seven accounts in all.
+4. **Follow the address's own payments out.** Owners send that money to whichever wallet they use at the time, so
+   the recipients are their wallets, with dates. 77 addresses had paid 179 wallets. 88 were already known, seven of
+   the others were still buying, and one led to four hidden wallets behind a public one that looked idle.
+5. For each new wallet, look at who sent it ETH within the same minute. Wallets emptied into it are more of the set.
+6. A recipient that never trades and sends everything to a bridge or an exchange is a cash-out, not a trader.
+
+Some people go through a wallet every two or three weeks (one address had paid 11 in five months). When a followed
+wallet goes quiet, look at where its fee-back address pays now. Do not group by the referrer field: that is whoever
+invited them. A few accounts hold 40 to 174 wallets, so check that the set trades together before calling it one person.
+A wallet that never used the bot is untested, not cleared.
 
 ## Card as a set (`scripts/card-sets.mjs`)
 
@@ -103,6 +124,14 @@ The public wallet sends part of a bag to a wallet nobody follows, and that one s
 - Say how much it matters: coins affected out of all coins, dollars sold in hiding against in
   public, and the price each side got. A hidden wallet that sells last is harmless.
 - Someone who uses one still may be worth following. Then put an alert on the exit wallet too.
+
+## Hidden wallets that buy first, or buy alongside
+
+- On the coins both wallets traded, count how often the hidden one bought first and by how much, and the same for the
+  sells. One public wallet bought after its own hidden one on 27 of 36 coins, in the middle case 32 seconds later.
+- Score the public wallet alone and then the whole set. That one fell from +$1,279 to +$854.
+- A public wallet with three trades in a month can be one of five that buy in the same block. Don't drop a
+  well-followed name for having too few coins until its sides are checked.
 
 ## One query for a whole set (Blockscout)
 

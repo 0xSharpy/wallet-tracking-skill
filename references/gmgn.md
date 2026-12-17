@@ -74,7 +74,8 @@ node, but every endpoint answers a `fetch` from a gmgn.ai tab.
 
 A browser that was once signed in still holds the follow list after signing out: IndexedDB `gmgn`, store
 `app_state`, keys `following_wallet_v2_sol` and `following_wallet_v2_evm`, with the user's renames. It is as
-old as their last visit, so give its date.
+old as their last visit, so give its date. Renames also sit on their own in `mark_wallet_v1_evm`, and that list
+includes wallets the user never followed.
 
 ## Fields not to trust
 

@@ -97,7 +97,7 @@ Most app bridging (GMGN, Axiom, pump.fun) runs on Relay. A deposit and its payou
 |---|---|
 | EVM deposit to `0x4cd00e387622c35bddb9b4c962c136462338bc31` | last 64 hex of the calldata |
 | Solana deposit, program `99vQwtBwYtrqqD9YSXbdum3KBdxPAVxYTaQ3cfnJSrN2` | last 32 bytes of the instruction data |
-| EVM payout from solver `0xf70da97812cb96acdf810712aa562db8dfa3dbef` or router `0x0729e2a4716d9f7dd17858d5d504426d228697f7` | in the calldata |
+| EVM payout from solver `0xf70da97812cb96acdf810712aa562db8dfa3dbef`, or through `0x0729e2a4716d9f7dd17858d5d504426d228697f7`, `0x5567954cd026cebfe486062cb75848e0f1c12e58`, `0xb92fe925dc43a0ecde6c8b1a2709c170ec4fff4f`, `0xccc88a9d1b4ed6b0eaba998850414b24f1c315be` | in the calldata |
 | Solana payout from `F7p3dFrjRTbtRp8FRF6qHLomXbKRBzpvBLjtQcfcgmNe` | in the memo |
 
 - **Into Solana is nearly free.** `getSignaturesForAddress` returns the `memo`, so every payout into a
@@ -108,7 +108,19 @@ Most app bridging (GMGN, Axiom, pump.fun) runs on Relay. A deposit and its payou
 - **Out of Solana is slow:** each transaction has to be opened to see the deposit.
 - `F7p3…` and `0xf70d…` are the bridge, not an exchange. Two wallets funded by them share nothing.
 - A payout to a different wallet than the depositor is a link between the two.
-- Relay's own API lists requests by user, but `/requests/v3` needs an API key.
+- **Start with Relay's public page**: `relay.link/transactions?address=<wallet>&toChainId=<id>` (or
+  `fromChainId`; Robinhood 4663, BNB 56, Base 8453, Ethereum 1). It names the recipient on every chain,
+  Hyperliquid and Arc included, in one page load. It shows the newest 20 per route and no more, so fewer
+  than 20 rows means the route is complete. The API needs a key; the page does not.
+- **An id match is not a payment.** On BNB, rival fillers send transactions in the same second with the same
+  id and recipient that move nothing. Count a payout only if it goes through an address above, or
+  carries the value or token to the recipient. Reading past this mislabelled 12 of 35 deposits once.
+- **Payout to a Solana wallet you don't know:** find a `F7p3…` transaction in a block about 15 minutes after
+  the deposit, use it as `before`, and page that wallet's signatures back through the minute. The memo
+  has the id; the balances give the receiver.
+- **A FOMO account is a Solana wallet plus an EVM smart account.** The app spends the Solana USDC through
+  Relay and the coin lands in the EVM one, so it has few direct buys on the tape. A gas-sponsored Solana
+  wallet with many Relay deposits is the sign; its page gives the EVM side.
 
 ## Hyperliquid
 

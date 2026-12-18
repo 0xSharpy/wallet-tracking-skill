@@ -81,6 +81,11 @@ Even while signed in, that store can lag far behind the account: one held 95 Sol
 server, and missed a name the user had put on a case wallet. Before writing any name, read the server's list
 (signed in: `GET /api/v1/follow/get_remark_info/<c>?network=<c>&limit=100&cursor=`, rows in `data.remark_info[]`
 with `address` and `remark`, next page from `data.cursor`) and never overwrite one of the user's names.
+Writing many names from the user's own signed-in tab: save the old names and follows first, so any of them can be put back.
+The session token rotates within minutes, so a request replayed with an Authorization captured earlier fails with
+40101612; take the newest one the app itself sent. The server list reads short while writes are still landing (the same
+list read 270, 311, then 355 rows), so read it again once they settle before calling a row missing. Other tools may be
+writing names at the same moment: compare each row's current name with the saved one and skip it if it changed.
 
 ## Names that prove little
 

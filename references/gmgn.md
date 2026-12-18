@@ -77,6 +77,10 @@ A browser that was once signed in still holds the follow list after signing out:
 old as their last visit, so give its date. Renames also sit on their own in `mark_wallet_v1_evm`, and that list
 includes wallets the user never followed. A follow whose `chain` is `evm` covers every EVM chain (131 of 134 in one list),
 so before telling anyone to remove a wallet, check whether it still trades on the others.
+Even while signed in, that store can lag far behind the account: one held 95 Solana renames against 581 on the
+server, and missed a name the user had put on a case wallet. Before writing any name, read the server's list
+(signed in: `GET /api/v1/follow/get_remark_info/<c>?network=<c>&limit=100&cursor=`, rows in `data.remark_info[]`
+with `address` and `remark`, next page from `data.cursor`) and never overwrite one of the user's names.
 
 ## Names that prove little
 

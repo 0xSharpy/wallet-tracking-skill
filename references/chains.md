@@ -131,6 +131,28 @@ Most app bridging (GMGN, Axiom, pump.fun) runs on Relay. A deposit and its payou
   Relay and the coin lands in the EVM one, so it has few direct buys on the tape. A gas-sponsored Solana
   wallet with many Relay deposits is the sign; its page gives the EVM side.
 
+## deBridge: a keyless order lookup
+
+`POST https://stats-api.dln.trade/api/Orders/filteredList` with `{"giveChainIds":[],"takeChainIds":[],"orderStates":[],
+"externalCallStates":[],"filter":"<address>","skip":0,"take":50}` takes an address from any chain and lists its orders.
+`GET /api/Orders/<orderId>` gives `makerSrc` (sender) and `receiverDst` (receiver). It goes back years and needs no browser.
+
+- **Run every known wallet through it, old ones too.** It tied a dead Solana main to a dead BNB main in one call.
+- Solana payouts come from `2snHHreXbpJ7UwZxPe37gnUNf7Wx7wv6UKDSR2JckKuS`, EVM orders go to `0x663dc15d3c1ac63ff12e45ab68fea3f0a883c251`.
+  Both are the bridge, not a person.
+- An order can swap first (ETH to USDG inside the same transaction), so the wallet shows no token log at all. Use the order list, not `eth_getLogs`.
+
+## Follow the cash-out to the end
+
+Token transfers find the trading wallets. The banks, vaults and old wallets only show in plain SOL and ETH moves, so a set that
+looks closed on tokens is not closed. From the hub, follow SOL and USDC out until it reaches an exchange deposit address (holds
+nothing, forwards to the exchange's hot wallet within minutes). Then list **everyone who ever paid that address**, and look each
+bridge payout up on Relay and deBridge. One case went from 24 wallets to 34 this way, the largest balance included.
+
+**A poisoning lookalike points at a real wallet.** Fake transfers copy the first and last four characters of an address the victim
+really paid. The fake is not theirs, but the one it imitates is, so note the pattern and watch for the match. Fakes trail the real payment by
+hours, so do not search the blocks just before them. Walk back from a bridge order instead.
+
 ## Hyperliquid
 
 - Leaderboard `stats-data.hyperliquid.xyz/Mainnet/leaderboard`; `userFillsByTime` one call at

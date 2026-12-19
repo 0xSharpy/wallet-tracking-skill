@@ -52,3 +52,14 @@ Then: sieve the whole field to the card's bands, show the top five, test sets
 
 IDR cards: the bot's rate is unknown, so give a band (Rp 16,700-18,400 per $ in Dec 2026;
 bengbeng used open.er-api at Rp 18,410). Do not let FX decide between candidates.
+
+## Screen recordings
+
+A clip is better evidence than a card, because it has a clock.
+
+- Pull frames, read the chart clock or the post time, and take the coin's tape for those seconds.
+- The "YOU" rows give sizes in the native coin. Match them to the dollar amounts at one price: six of six at the same rate is a
+  proof, one of one is not. Several wallets filling in one second means the terminal is trading a group.
+- The holders panel gives position, number of buys and funder. Filter the tape on all three at once.
+- Wallet-group names in the side panel (Main, Side1, Multi) say how many wallets to look for.
+- Confirm the set on a yearly or monthly card: its top three trades must each equal the set's sum on that coin.
